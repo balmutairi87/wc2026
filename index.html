@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1628">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="كأس العالم 2026">
+  <meta name="description" content="تطبيق كأس العالم 2026 - متابعة المجموعات والنتائج والإحصاءات">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <title>كأس العالم 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash">
+  <div class="splash-ball"></div>
+  <div class="splash-logo">
+    <div class="splash-trophy">🏆</div>
+    <div class="splash-title">كأس العالم</div>
+    <div class="splash-year">2026</div>
+    <div class="splash-sub">كندا · المكسيك · الولايات المتحدة</div>
+  </div>
+  <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+</div>
+
+<!-- App -->
+<div id="app" class="hidden">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-title">
+        <span class="header-trophy">🏆</span>
+        <span>كأس العالم 2026</span>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" id="searchBtn" aria-label="بحث">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search overlay -->
+  <div id="searchOverlay" class="search-overlay hidden">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث عن منتخب..." autocomplete="off">
+      <button id="searchClose">✕</button>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+  </div>
+
+  <!-- Live banner -->
+  <div class="live-banner" id="liveBanner">
+    <span class="live-dot"></span>
+    <span id="liveBannerText">البطولة الأكبر في التاريخ — 48 منتخباً | 104 مباريات</span>
+  </div>
+
+  <!-- Tabs -->
+  <nav class="tabs">
+    <button class="tab active" data-tab="home">الرئيسية</button>
+    <button class="tab" data-tab="groups">المجموعات</button>
+    <button class="tab" data-tab="bracket">الكأس</button>
+    <button class="tab" data-tab="predictor">توقعاتي</button>
+    <button class="tab" data-tab="stats">إحصاءات</button>
+  </nav>
+
+  <!-- Content -->
+  <main class="content">
+
+    <!-- HOME -->
+    <section id="tab-home" class="tab-content active">
+
+      <!-- Tournament Hero -->
+      <div class="hero-card">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <div class="hero-flags">🇲🇽🇺🇸🇨🇦</div>
+          <div class="hero-title">FIFA World Cup™</div>
+          <div class="hero-subtitle">11 يونيو – 19 يوليو 2026</div>
+          <div class="hero-stats-row">
+            <div class="hero-stat"><span class="hs-num">48</span><span class="hs-label">منتخب</span></div>
+            <div class="hero-stat"><span class="hs-num">104</span><span class="hs-label">مباراة</span></div>
+            <div class="hero-stat"><span class="hs-num">16</span><span class="hs-label">ملعب</span></div>
+            <div class="hero-stat"><span class="hs-num">12</span><span class="hs-label">مجموعة</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule phases -->
+      <div class="section-header">جدول المراحل</div>
+      <div class="phases-grid">
+        <div class="phase-card done">
+          <div class="phase-icon">⚽</div>
+          <div class="phase-name">دور المجموعات</div>
+          <div class="phase-date">11 – 27 يونيو</div>
+        </div>
+        <div class="phase-card active-phase">
+          <div class="phase-icon">🔥</div>
+          <div class="phase-name">دور الـ32</div>
+          <div class="phase-date">28 يونيو – 3 يوليو</div>
+          <div class="phase-badge">قادم</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-icon">⚡</div>
+          <div class="phase-name">دور الـ16</div>
+          <div class="phase-date">4 – 7 يوليو</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-icon">💎</div>
+          <div class="phase-name">ربع النهائي</div>
+          <div class="phase-date">9 – 11 يوليو</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-icon">🌟</div>
+          <div class="phase-name">نصف النهائي</div>
+          <div class="phase-date">14 – 15 يوليو</div>
+        </div>
+        <div class="phase-card final">
+          <div class="phase-icon">🏆</div>
+          <div class="phase-name">النهائي</div>
+          <div class="phase-date">19 يوليو 2026</div>
+        </div>
+      </div>
+
+      <!-- Favorites section -->
+      <div class="section-header">المنتخبات المرشحة للتتويج</div>
+      <div class="favorites-scroll">
+        <div class="fav-card" data-team="Argentina">
+          <div class="fav-flag">🇦🇷</div>
+          <div class="fav-name">الأرجنتين</div>
+          <div class="fav-tag">الحامل</div>
+        </div>
+        <div class="fav-card" data-team="France">
+          <div class="fav-flag">🇫🇷</div>
+          <div class="fav-name">فرنسا</div>
+          <div class="fav-tag">#3</div>
+        </div>
+        <div class="fav-card" data-team="Brazil">
+          <div class="fav-flag">🇧🇷</div>
+          <div class="fav-name">البرازيل</div>
+          <div class="fav-tag">المرشح</div>
+        </div>
+        <div class="fav-card" data-team="England">
+          <div class="fav-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+          <div class="fav-name">إنجلترا</div>
+          <div class="fav-tag">#4</div>
+        </div>
+        <div class="fav-card" data-team="Spain">
+          <div class="fav-flag">🇪🇸</div>
+          <div class="fav-name">إسبانيا</div>
+          <div class="fav-tag">#1</div>
+        </div>
+        <div class="fav-card" data-team="Germany">
+          <div class="fav-flag">🇩🇪</div>
+          <div class="fav-name">ألمانيا</div>
+          <div class="fav-tag">القوة</div>
+        </div>
+      </div>
+
+      <!-- Trivia -->
+      <div class="section-header">هل تعلم؟</div>
+      <div id="triviaCard" class="trivia-card">
+        <div class="trivia-icon">💡</div>
+        <div id="triviaText" class="trivia-text"></div>
+        <button id="nextTrivia" class="trivia-btn">التالي ←</button>
+      </div>
+
+    </section>
+
+    <!-- GROUPS -->
+    <section id="tab-groups" class="tab-content">
+      <div class="groups-filter">
+        <button class="gf-btn active" data-filter="all">الكل</button>
+        <button class="gf-btn" data-filter="UEFA">أوروبا</button>
+        <button class="gf-btn" data-filter="CONMEBOL">أمريكا الجنوبية</button>
+        <button class="gf-btn" data-filter="AFC">آسيا</button>
+        <button class="gf-btn" data-filter="CAF">أفريقيا</button>
+        <button class="gf-btn" data-filter="CONCACAF">أمريكا الشمالية</button>
+      </div>
+      <div id="groupsContainer" class="groups-container"></div>
+    </section>
+
+    <!-- BRACKET -->
+    <section id="tab-bracket" class="tab-content">
+      <div class="bracket-info">
+        <div class="bi-card">
+          <div class="bi-num">32</div>
+          <div class="bi-label">فريق في دور الـ32</div>
+        </div>
+        <div class="bi-card">
+          <div class="bi-num">24</div>
+          <div class="bi-label">الأوائل والأثاني</div>
+        </div>
+        <div class="bi-card">
+          <div class="bi-num">8</div>
+          <div class="bi-label">أفضل ثالث</div>
+        </div>
+      </div>
+      <div class="bracket-scroll">
+        <div class="bracket-wrapper" id="bracketWrapper"></div>
+      </div>
+    </section>
+
+    <!-- PREDICTOR -->
+    <section id="tab-predictor" class="tab-content">
+      <div class="predictor-header">
+        <div class="pred-title">🎯 توقع الفائز</div>
+        <div class="pred-sub">من سيتوّج بكأس العالم 2026؟</div>
+      </div>
+      <div class="predictor-teams" id="predictorTeams"></div>
+      <div id="predResult" class="pred-result hidden"></div>
+      <div class="section-header" style="margin-top:24px">توقعات المجتمع</div>
+      <div id="communityPoll" class="community-poll"></div>
+    </section>
+
+    <!-- STATS -->
+    <section id="tab-stats" class="tab-content">
+      <div class="section-header">الاتحادات القارية</div>
+      <div id="confChart" class="conf-chart"></div>
+      <div class="section-header">حقائق البطولة</div>
+      <div id="factsList" class="facts-list"></div>
+      <div class="section-header">منتخبات مشاركة لأول مرة</div>
+      <div class="debutants-grid" id="debutantsGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav">
+    <button class="bn-btn active" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="bn-btn" data-tab="groups">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+      <span>المجموعات</span>
+    </button>
+    <button class="bn-btn" data-tab="bracket">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+      <span>الكأس</span>
+    </button>
+    <button class="bn-btn" data-tab="predictor">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+      <span>توقعاتي</span>
+    </button>
+    <button class="bn-btn" data-tab="stats">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      <span>إحصاءات</span>
+    </button>
+  </nav>
+
+  <!-- Team detail modal -->
+  <div id="teamModal" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-card">
+      <button class="modal-close">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Install banner -->
+<div id="installBanner" class="install-banner hidden">
+  <div class="ib-text">📱 احفظ التطبيق على هاتفك!</div>
+  <button id="installBtn" class="ib-btn">تثبيت</button>
+  <button id="installClose" class="ib-close">✕</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
